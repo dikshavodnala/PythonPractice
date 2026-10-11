@@ -1,0 +1,50 @@
+from loguru import logger
+
+def final_cart_amount(*args,discount=0.5):
+    result = 0
+    for amount in args:
+        result+=amount
+    print(result)
+
+    amount_after_discount = result - result*discount
+
+    return amount_after_discount
+
+
+amount_to_be_paid = final_cart_amount(100,500,100,300,500)
+logger.info(amount_to_be_paid)
+
+
+# Q1 write a program to take n number of inputs and return sum
+
+# def total_sum(*args):
+#     res=0
+#     for num in args:
+#         res+=num
+#     return res
+
+# n = int(input("Enter the number of inputs"))
+# list = []
+# for i in range(n):
+#     num = int(input("Enter number:"))
+#     list.append(num)
+
+
+# # ans=total_sum(10,20,30,32)
+# ans=total_sum(*list)
+# print(ans)
+
+
+#write a program in which function take logs input from the user
+# ans write this into a file
+
+def logging_file(**kwargs):
+    with open("log_file","a") as file:
+        for key,value in kwargs.items():
+            file.write(f"{key}:{value}")
+
+status = input("Enter status = ")
+status_code= input("enter code:")
+message = input("enter message=")
+
+logging_file(status=status,status_code=status_code,message=message)
